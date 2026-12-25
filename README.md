@@ -68,8 +68,8 @@ A modern, fullstack personal portfolio website with a neural network-inspired th
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/neural-portfolio.git
-   cd neural-portfolio
+   git clone https://github.com/VarunSUK/MyPortfolio.git
+   cd MyPortfolio
    ```
 
 2. **Install dependencies**
@@ -93,7 +93,7 @@ A modern, fullstack personal portfolio website with a neural network-inspired th
 
    This will start:
    - Frontend: http://localhost:3000
-   - Backend: http://localhost:5000
+   - Backend: http://localhost:5001
 
 ### Docker Setup
 
@@ -115,7 +115,7 @@ Create a `.env` file in the `server` directory:
 
 ```env
 # Server Configuration
-PORT=5000
+PORT=5001
 NODE_ENV=development
 CLIENT_URL=http://localhost:3000
 
@@ -192,7 +192,7 @@ neural-portfolio/
 ### Vercel (Frontend)
 1. Connect your GitHub repository to Vercel
 2. Set build command: `cd client && npm run build`
-3. Set output directory: `client/build`
+3. Set output directory: `client/dist`
 4. Add environment variables
 
 ### Heroku (Backend)
@@ -204,10 +204,10 @@ neural-portfolio/
 ### Docker Deployment
 ```bash
 # Build production images
-docker-compose -f docker-compose.prod.yml build
+docker-compose build
 
 # Deploy to your server
-docker-compose -f docker-compose.prod.yml up -d
+docker-compose up -d
 ```
 
 ## 🤝 Contributing
@@ -220,7 +220,7 @@ docker-compose -f docker-compose.prod.yml up -d
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - free to use and adapt.
 
 ## 🙏 Acknowledgments
 
@@ -232,10 +232,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Contact
 
-- **Email**: your.email@example.com
-- **LinkedIn**: [Your LinkedIn](https://linkedin.com/in/yourusername)
-- **GitHub**: [Your GitHub](https://github.com/yourusername)
+- **LinkedIn**: [varun-sukhavasi](https://linkedin.com/in/varun-sukhavasi/)
+- **GitHub**: [VarunSUK](https://github.com/VarunSUK)
 
 ---
 
-Made with ❤️ and 🧠 by [Your Name] 
+Made with ❤️ and 🧠 by Varun Sukhavasi 

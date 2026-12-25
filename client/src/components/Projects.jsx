@@ -43,20 +43,22 @@ const Projects = () => {
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
             >
-              <img 
-                src={project.image && project.image.startsWith('/images/') ? project.image : (project.image || 'https://via.placeholder.com/300')} 
-                alt={project.title} 
-                className="w-full h-48 object-cover" 
-              />
+              {project.image ? (
+                <img src={project.image} alt={project.title} className="w-full h-48 object-cover" />
+              ) : (
+                <div aria-hidden="true" className="w-full h-32 bg-linear-to-br from-blue-600 to-purple-700" />
+              )}
               <div className="p-6">
                 <h3 className="text-xl font-bold mb-2">{project.title}</h3>
                 <p className="text-gray-400 mb-4">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {project.techStack && project.techStack.map(t => <span key={t} className="bg-blue-500 text-white px-2 py-1 text-xs rounded">{t}</span>)}
+                  {project.techStack && project.techStack.map(t => <span key={t} className="bg-blue-600 text-white px-2 py-1 text-xs rounded">{t}</span>)}
                 </div>
                 <div className="flex justify-between">
                   <a href={project.githubUrl} className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <a href={project.liveUrl} className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Demo</a>
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Demo</a>
+                  )}
                 </div>
               </div>
             </MotionDiv>

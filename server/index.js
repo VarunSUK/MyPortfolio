@@ -32,42 +32,43 @@ app.use(express.urlencoded({ extended: true }));
 const projects = [
   {
     id: 1,
-    title: "AI-Powered Sustainability Dashboard",
-    description: "A comprehensive dashboard that uses machine learning to analyze environmental data and provide actionable insights for sustainable practices.",
-    image: "/images/project1.jpg",
-    techStack: ["Python", "TensorFlow", "React", "Node.js", "MongoDB"],
-    githubUrl: "https://github.com/yourusername/sustainability-dashboard",
-    liveUrl: "https://sustainability-dashboard.vercel.app",
+    title: "AI Safety Evaluation",
+    description: "Tests how well an AI notices when someone is in crisis or asking for something dangerous, and catches it when the AI gets it wrong.",
+    techStack: ["Python", "SQL", "GitHub Actions"],
+    githubUrl: "https://github.com/VarunSUK/AI-Safety-SelfHarm",
+    liveUrl: "https://varunsuk.github.io/AI-Safety-SelfHarm/",
     featured: true
   },
   {
     id: 2,
-    title: "Neural Network Visualization Tool",
-    description: "Interactive 3D visualization tool for exploring neural network architectures and training processes in real-time.",
-    image: "/images/project2.jpg",
-    techStack: ["Three.js", "React", "Python", "WebGL", "TensorFlow.js"],
-    githubUrl: "https://github.com/yourusername/nn-viz",
-    liveUrl: "https://nn-viz.netlify.app",
+    title: "Real-Time Fraud Detection",
+    description: "Scores transactions in real time, turns each score into a credit risk decision, and queues uncertain cases for human review.",
+    techStack: ["Python", "Go", "React", "Kubernetes"],
+    githubUrl: "https://github.com/VarunSUK/fraud-detector",
     featured: true
   },
   {
     id: 3,
-    title: "Data Science Portfolio Analysis",
-    description: "Machine learning model that analyzes investment portfolios and provides risk assessment using historical market data.",
-    image: "/images/project3.jpg",
-    techStack: ["Python", "Pandas", "Scikit-learn", "Flask", "PostgreSQL"],
-    githubUrl: "https://github.com/yourusername/portfolio-analysis",
-    liveUrl: "https://portfolio-analysis.herokuapp.com",
-    featured: false
+    title: "Customer Churn Prediction",
+    description: "Predicts which customers are likely to leave, explains why, and suggests retention strategies.",
+    techStack: ["Python", "LightGBM", "FastAPI", "Streamlit"],
+    githubUrl: "https://github.com/VarunSUK/customer-churn-llm",
+    featured: true
   },
   {
     id: 4,
-    title: "Real-time Chat Application",
-    description: "A real-time messaging application with end-to-end encryption and neural network-powered spam detection.",
-    image: "/images/project4.jpg",
-    techStack: ["React", "Socket.io", "Node.js", "MongoDB", "TensorFlow.js"],
-    githubUrl: "https://github.com/yourusername/secure-chat",
-    liveUrl: "https://secure-chat-app.vercel.app",
+    title: "Sickle Cell Detection",
+    description: "Deep learning that classifies microscopic blood smear images to help detect sickle cell disease.",
+    techStack: ["Python", "TensorFlow", "OpenCV"],
+    githubUrl: "https://github.com/VarunSUK/Sickle-Cell-Detector",
+    featured: false
+  },
+  {
+    id: 5,
+    title: "F1 Grand Prix Predictor",
+    description: "Predicts Grand Prix winners and podiums from qualifying and race data.",
+    techStack: ["Python", "FastAPI", "LightGBM", "React"],
+    githubUrl: "https://github.com/VarunSUK/F1-Grand-Prix-Predictor",
     featured: false
   }
 ];
@@ -168,32 +169,26 @@ app.post('/api/contact', async (req, res) => {
       return res.status(400).json({ message: 'Invalid email format' });
     }
 
-    // Send email (if configured)
-    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-      const transporter = nodemailer.createTransporter({
-        service: 'gmail',
-        auth: {
-          user: process.env.EMAIL_USER,
-          pass: process.env.EMAIL_PASS
-        }
-      });
-
-      await transporter.sendMail({
-        from: process.env.EMAIL_USER,
-        to: process.env.CONTACT_EMAIL || process.env.EMAIL_USER,
-        subject: `Portfolio Contact: ${name}`,
-        html: `
-          <h3>New Contact Form Submission</h3>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Message:</strong></p>
-          <p>${message}</p>
-        `
-      });
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+      console.error('Contact form: EMAIL_USER and EMAIL_PASS are not set, message not sent');
+      return res.status(503).json({ message: 'The contact form is not available right now. Please reach out on LinkedIn instead.' });
     }
 
-    // Store in memory (in production, you'd use a database)
-    console.log('Contact form submission:', { name, email, message });
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS
+      }
+    });
+
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: process.env.CONTACT_EMAIL || process.env.EMAIL_USER,
+      subject: `Portfolio Contact: ${name}`,
+      replyTo: email,
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`
+    });
 
     res.json({ message: 'Message sent successfully!' });
   } catch (error) {
