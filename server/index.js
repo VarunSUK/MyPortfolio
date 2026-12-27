@@ -28,71 +28,11 @@ app.use(limiter);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Projects data
-const projects = [
-  {
-    id: 1,
-    title: "AI Safety Evaluation",
-    description: "Tests how well an AI notices when someone is in crisis or asking for something dangerous, and catches it when the AI gets it wrong.",
-    techStack: ["Python", "SQL", "GitHub Actions"],
-    githubUrl: "https://github.com/VarunSUK/AI-Safety-SelfHarm",
-    liveUrl: "https://varunsuk.github.io/AI-Safety-SelfHarm/",
-    featured: true
-  },
-  {
-    id: 2,
-    title: "Real-Time Fraud Detection",
-    description: "Scores transactions in real time, turns each score into a credit risk decision, and queues uncertain cases for human review.",
-    techStack: ["Python", "Go", "React", "Kubernetes"],
-    githubUrl: "https://github.com/VarunSUK/fraud-detector",
-    featured: true
-  },
-  {
-    id: 3,
-    title: "Customer Churn Prediction",
-    description: "Predicts which customers are likely to leave, explains why, and suggests retention strategies.",
-    techStack: ["Python", "LightGBM", "FastAPI", "Streamlit"],
-    githubUrl: "https://github.com/VarunSUK/customer-churn-llm",
-    featured: true
-  },
-  {
-    id: 4,
-    title: "Sickle Cell Detection",
-    description: "Deep learning that classifies microscopic blood smear images to help detect sickle cell disease.",
-    techStack: ["Python", "TensorFlow", "OpenCV"],
-    githubUrl: "https://github.com/VarunSUK/Sickle-Cell-Detector",
-    featured: false
-  },
-  {
-    id: 5,
-    title: "F1 Grand Prix Predictor",
-    description: "Predicts Grand Prix winners and podiums from qualifying and race data.",
-    techStack: ["Python", "FastAPI", "LightGBM", "React"],
-    githubUrl: "https://github.com/VarunSUK/F1-Grand-Prix-Predictor",
-    featured: false
-  }
-];
-
-// Routes
-app.get('/api/projects', (req, res) => {
-  res.json(projects);
-});
-
-app.get('/api/projects/:id', (req, res) => {
-  const project = projects.find(p => p.id === parseInt(req.params.id));
-  if (!project) {
-    return res.status(404).json({ message: 'Project not found' });
-  }
-  res.json(project);
-});
-
 // API root
 app.get('/api', (req, res) => {
   res.json({
     message: 'Welcome to the Neural Portfolio API!',
     availableEndpoints: [
-      'GET /api/projects',
-      'GET /api/projects/:id',
       'GET /api/spotify/playlist',
       'POST /api/contact',
       'GET /api/health'
@@ -205,4 +145,4 @@ app.get('/api/health', (req, res) => {
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📡 API available at http://localhost:${PORT}/api`);
-}); 
+});

@@ -1,72 +1,66 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
+import { ExternalLink, Github } from 'lucide-react';
+import Section from './Section';
+import { projects } from '../data/projects';
+import { cardVariants, staggerContainerVariants } from '../utils/animations';
 
-const MotionDiv = motion.div;
+const MotionUl = motion.ul;
+const MotionLi = motion.li;
 
-const Projects = () => {
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    fetch('/api/projects')
-      .then(res => {
-        if (!res.ok) throw new Error('Failed to fetch projects');
-        return res.json();
-      })
-      .then(data => {
-        setProjects(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        setError(err.message);
-        setLoading(false);
-      });
-  }, []);
-
-  if (loading) {
-    return <section id="projects" className="py-20 bg-gray-800 text-white"><div className="text-center">Loading projects...</div></section>;
-  }
-  if (error) {
-    return <section id="projects" className="py-20 bg-gray-800 text-white"><div className="text-center text-red-400">{error}</div></section>;
-  }
-
-  return (
-    <section id="projects" className="py-20 bg-gray-800 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center mb-12">Projects</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <MotionDiv 
-              key={project.id || index} 
-              className="bg-gray-900 rounded-lg overflow-hidden"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.3 }}
-            >
-              {project.image ? (
-                <img src={project.image} alt={project.title} className="w-full h-48 object-cover" />
-              ) : (
-                <div aria-hidden="true" className="w-full h-32 bg-linear-to-br from-blue-600 to-purple-700" />
+const Projects = () => (
+  <Section id="projects" title="Projects">
+    <MotionUl
+      className="grid gap-8 md:grid-cols-2"
+      variants={staggerContainerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.05 }}
+    >
+      {projects.map((project) => (
+        <MotionLi key={project.title} variants={cardVariants} className="panel flex flex-col overflow-hidden">
+          <img
+            src={project.image}
+            alt={`Screenshot of ${project.title}`}
+            loading="lazy"
+            className="h-52 w-full bg-white object-cover object-top"
+          />
+          <div className="flex flex-1 flex-col p-6">
+            <h3 className="mb-2 font-display text-lg font-bold text-white">{project.title}</h3>
+            <p className="mb-4 text-slate-300">{project.description}</p>
+            <ul className="mb-6 flex flex-wrap gap-2" aria-label="Built with">
+              {project.techStack.map((tech) => (
+                <li key={tech} className="rounded-full bg-neon-blue/15 px-3 py-1 text-xs font-medium text-neon-blue">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-wrap gap-6 font-medium">
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} code on GitHub`}
+                className="inline-flex items-center gap-2 text-neon-teal hover:underline"
+              >
+                <Github size={18} aria-hidden="true" /> Code
+              </a>
+              {project.live && (
+                <a
+                  href={project.live.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-neon-magenta hover:underline"
+                >
+                  <ExternalLink size={18} aria-hidden="true" /> {project.live.label}
+                </a>
               )}
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                <p className="text-gray-400 mb-4">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.techStack && project.techStack.map(t => <span key={t} className="bg-blue-600 text-white px-2 py-1 text-xs rounded">{t}</span>)}
-                </div>
-                <div className="flex justify-between">
-                  <a href={project.githubUrl} className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  {project.liveUrl && (
-                    <a href={project.liveUrl} className="text-blue-400 hover:underline" target="_blank" rel="noopener noreferrer">Demo</a>
-                  )}
-                </div>
-              </div>
-            </MotionDiv>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+            </div>
+          </div>
+        </MotionLi>
+      ))}
+    </MotionUl>
+  </Section>
+);
 
-export default Projects; 
+export default Projects;

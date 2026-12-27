@@ -1,28 +1,27 @@
 import React from 'react';
+import { GraduationCap } from 'lucide-react';
+import Section from './Section';
+import SpotifyPlaylist from './SpotifyPlaylist';
+import { profile } from '../data/profile';
 
-const About = () => {
-  return (
-    <section id="about" className="py-20 bg-gray-800 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center mb-12">About Me</h2>
-        <div className="max-w-3xl mx-auto">
-          <div>
-            <h3 className="text-2xl font-semibold mb-4">Bio</h3>
-            <p className="text-gray-300">
-              I&apos;m an aspiring data scientist who builds machine learning projects end to end, from
-              fraud detection and churn prediction to medical imaging and AI safety evaluation.
-            </p>
-            <h3 className="text-2xl font-semibold mt-8 mb-4">Education</h3>
-            <ul className="list-disc list-inside text-gray-300">
-              <li>University of Michigan (UMich)</li>
-              <li>Michigan State University (MSU)</li>
-              {/* Add more education history here */}
-            </ul>
-          </div>
-        </div>
+const About = () => (
+  <Section id="about" title="About me">
+    <div className="panel mx-auto grid max-w-4xl gap-10 p-6 md:grid-cols-[3fr_2fr] md:p-10">
+      <p className="text-lg text-slate-300">{profile.bio}</p>
+      <div>
+        <h3 className="mb-4 font-display text-lg font-bold text-neon-teal">Education</h3>
+        <ul className="space-y-3 text-slate-300">
+          {profile.education.map((school) => (
+            <li key={school} className="flex items-center gap-3">
+              <GraduationCap size={20} className="shrink-0 text-neon-teal" aria-hidden="true" />
+              {school}
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
-  );
-};
+      <SpotifyPlaylist />
+    </div>
+  </Section>
+);
 
-export default About; 
+export default About;

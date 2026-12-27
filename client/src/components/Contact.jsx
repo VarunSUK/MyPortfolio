@@ -1,69 +1,91 @@
 import React, { useState } from 'react';
+import Section from './Section';
+import { profile } from '../data/profile';
+
+// With a backend the form sends the message itself. On static hosting it opens the visitor's email app.
+const CONTACT_API = import.meta.env.VITE_CONTACT_API ?? (import.meta.env.DEV ? '/api/contact' : '');
+
+const fields = [
+  { name: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
+  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
+];
+const inputClass =
+  'mt-1 block w-full rounded-lg border border-white/15 bg-night/70 px-3 py-2 text-white focus:border-neon-blue focus:outline-none';
+const emptyForm = { name: '', email: '', message: '' };
 
 const Contact = () => {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(null);
-  const [error, setError] = useState(null);
+  const [form, setForm] = useState(emptyForm);
+  const [status, setStatus] = useState({ type: 'idle', text: '' });
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    setSuccess(null);
-    setError(null);
+    if (!CONTACT_API) {
+      const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+      const body = encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`);
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setStatus({ type: 'success', text: 'Your email app should open with the message ready to send.' });
+      return;
+    }
+    setStatus({ type: 'loading', text: '' });
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(CONTACT_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Failed to send message');
-      setSuccess('Message sent successfully!');
-      setForm({ name: '', email: '', message: '' });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message);
+      setStatus({ type: 'success', text: 'Message sent. Thank you!' });
+      setForm(emptyForm);
     } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+      setStatus({ type: 'error', text: err.message || 'Your message could not be sent. Please email me instead.' });
     }
   };
 
   return (
-    <section id="contact" className="py-20 bg-gray-800 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center mb-12">Contact Me</h2>
-        <div className="max-w-lg mx-auto">
-          <form className="space-y-6" onSubmit={handleSubmit} aria-describedby="contact-feedback">
-            <div>
-              <label htmlFor="name" className="block text-sm font-medium text-gray-300">Name</label>
-              <input type="text" id="name" name="name" required value={form.name} onChange={handleChange} className="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300">Email</label>
-              <input type="email" id="email" name="email" required value={form.email} onChange={handleChange} className="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500" />
-            </div>
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-gray-300">Message</label>
-              <textarea id="message" name="message" rows="4" required value={form.message} onChange={handleChange} className="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md py-2 px-3 text-white focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
-            </div>
-            <div>
-              <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-md" disabled={loading}>
-                {loading ? 'Sending...' : 'Send Message'}
-              </button>
-            </div>
-            <div id="contact-feedback" aria-live="polite" className="min-h-[1.5em] text-center">
-              {success && <span className="text-green-400">{success}</span>}
-              {error && <span className="text-red-400">{error}</span>}
-            </div>
-          </form>
-        </div>
+    <Section id="contact" title="Get in touch">
+      <div className="panel mx-auto max-w-xl p-6 md:p-10">
+        <p className="mb-6 text-center text-slate-300">
+          Send a message here or email{' '}
+          <a href={`mailto:${profile.email}`} className="text-neon-blue hover:underline">
+            {profile.email}
+          </a>
+        </p>
+        <form className="space-y-5" onSubmit={handleSubmit}>
+          {fields.map((field) => (
+            <label key={field.name} className="block text-sm font-medium text-slate-300">
+              {field.label}
+              <input
+                type={field.type}
+                name={field.name}
+                autoComplete={field.autoComplete}
+                required
+                value={form[field.name]}
+                onChange={handleChange}
+                className={inputClass}
+              />
+            </label>
+          ))}
+          <label className="block text-sm font-medium text-slate-300">
+            Message
+            <textarea name="message" rows="4" required value={form.message} onChange={handleChange} className={inputClass} />
+          </label>
+          <button
+            type="submit"
+            disabled={status.type === 'loading'}
+            className="w-full cursor-pointer rounded-full bg-neon-blue px-4 py-3 font-semibold text-night transition hover:brightness-110 disabled:opacity-60"
+          >
+            {status.type === 'loading' ? 'Sending...' : 'Send message'}
+          </button>
+          <p aria-live="polite" className={`min-h-6 text-center ${status.type === 'error' ? 'text-red-400' : 'text-neon-teal'}`}>
+            {status.text}
+          </p>
+        </form>
       </div>
-    </section>
+    </Section>
   );
 };
 
-export default Contact; 
+export default Contact;
