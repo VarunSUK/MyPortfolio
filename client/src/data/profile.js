@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Varun Sukhavasi',
-  roles: ['Aspiring Data Scientist', 'Machine Learning', 'AI Safety'],
-  bio: "I'm an aspiring data scientist who builds machine learning projects end to end, from fraud detection and churn prediction to medical imaging and AI safety evaluation.",
+  roles: ['Aspiring Alignment Researcher', 'AI Safety', 'Machine Learning'],
+  bio: "I'm an aspiring alignment researcher, currently working on AI safety benchmarking. I also build machine learning projects end to end, from fraud detection and churn prediction to medical imaging.",
   education: ['University of Michigan', 'Michigan State University'],
   email: 'varunsuk@umich.edu',
   github: 'https://github.com/VarunSUK',

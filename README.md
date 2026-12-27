@@ -1,6 +1,6 @@
 # Varun Sukhavasi's portfolio
 
-A personal site that introduces me and my data science and machine learning projects, with a neon, neural network theme.
+A personal site that introduces me and my AI safety and machine learning projects, with a neon, neural network theme.
 
 ![The landing section and the project cards](docs/preview.png)
 
